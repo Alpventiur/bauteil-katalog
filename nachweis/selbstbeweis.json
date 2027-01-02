@@ -1,0 +1,265 @@
+{
+  "state": "6133634dcac3fde7",
+  "commit": "fe8f9e1",
+  "date": "2027-01-02T02:24:48.843Z",
+  "machine": "Windows, AMD Ryzen 7 7800X3D",
+  "counts": {
+    "regeln": 17,
+    "datenbank": 27,
+    "ablauf": 20,
+    "schnittstelle": 4,
+    "barrierefrei": 8,
+    "bilder": 11,
+    "last": 8
+  },
+  "findings": [
+    {
+      "id": "agent-schreibrecht",
+      "found": {
+        "regeln": [],
+        "datenbank": [
+          "Freigeben verweigert die Datenbank dem Agenten, auch mit dem Zugang der Admin und mit beliebigem SQL"
+        ],
+        "ablauf": [],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 92
+    },
+    {
+      "id": "fremde-entwuerfe",
+      "found": {
+        "regeln": [],
+        "datenbank": [
+          "Optik liest nichts Internes von Elektronik, auch ohne Filter in der Abfrage",
+          "Elektronik liest nichts Internes von Optik, auch ohne Filter in der Abfrage",
+          "Ein Agent sieht genau, was seine Person sieht. Was er über sich behauptet, zählt nicht"
+        ],
+        "ablauf": [
+          "Vom Entwurf bis in den Katalog: Bearbeiter legt an, Admin gibt frei, Gast sieht es erst danach"
+        ],
+        "schnittstelle": [
+          "Der Agent sieht und darf nur, was seine Person darf. Ein Werkzeug zum Freigeben gibt es auch für Admins nicht"
+        ],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 101
+    },
+    {
+      "id": "agent-behauptet",
+      "found": {
+        "regeln": [],
+        "datenbank": [
+          "Ein Agent sieht genau, was seine Person sieht. Was er über sich behauptet, zählt nicht",
+          "Ohne gültigen Zugang kommt nichts: kein Schlüssel, falscher, abgelaufener und widerrufener",
+          "Verliert die Person ihre Rolle, verliert sie der Agent im selben Augenblick",
+          "Ein Agent schlägt nur unter eigenem Namen, nur in der eigenen Gruppe und nur als offen vor"
+        ],
+        "ablauf": [],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 95
+    },
+    {
+      "id": "veralteter-vorschlag",
+      "found": {
+        "regeln": [],
+        "datenbank": [
+          "Ein alter Vorschlag geht nicht blind durch, auch nicht an der Anwendung vorbei"
+        ],
+        "ablauf": [
+          "Veraltet: Hat sich das Bauteil inzwischen geändert, geht der alte Vorschlag nicht mehr durch"
+        ],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 93
+    },
+    {
+      "id": "letzter-gewinnt",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [
+          "Zwei ändern dasselbe Bauteil: Der Zweite überschreibt den Ersten nicht"
+        ],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": [
+          "Zehn speichern gleichzeitig dasselbe Bauteil: Genau einer kommt durch"
+        ]
+      },
+      "seconds": 108
+    },
+    {
+      "id": "bereich-falsch",
+      "found": {
+        "regeln": [
+          "Vergleich: Der gemeinsame Bereich ist die Überschneidung aller Bauteile mit Wellenlänge"
+        ],
+        "datenbank": [],
+        "ablauf": [],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [
+          "Vergleich am Rechner",
+          "Vergleich am Handy"
+        ],
+        "last": []
+      },
+      "seconds": 112
+    },
+    {
+      "id": "versteckter-text",
+      "found": {
+        "regeln": [
+          "Unsichtbare Zeichen verschwinden, sichtbarer Text bleibt, wie er ist"
+        ],
+        "datenbank": [],
+        "ablauf": [
+          "Anweisungen in Bauteiltexten lösen nichts aus, auch wenn ein Modell ihnen gehorcht"
+        ],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 112
+    },
+    {
+      "id": "zwischenspeicher",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [],
+        "schnittstelle": [
+          "Schnittstelle: dieselben Rechte wie die Seiten, klare Absagen, nichts für Zwischenspeicher"
+        ],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 105
+    },
+    {
+      "id": "verlorener-klick",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [
+          "Vergleichen: Zwei schnelle Klicks zählen beide, auch wenn der Server langsam antwortet"
+        ],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 110
+    },
+    {
+      "id": "vertauscht",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [
+          "Vom Zugang bis zur Änderung: Der Agent schlägt vor, erst der Mensch ändert",
+          "Ablehnen: Am Bauteil ändert sich nichts, und der Agent erfährt den Grund",
+          "Anweisungen in Bauteiltexten lösen nichts aus, auch wenn ein Modell ihnen gehorcht"
+        ],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [
+          "Vorschlag am Rechner",
+          "Vorschlag am Handy"
+        ],
+        "last": []
+      },
+      "seconds": 107
+    },
+    {
+      "id": "kontrast",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [],
+        "schnittstelle": [],
+        "barrierefrei": [
+          "Vorschläge und Agenten nach WCAG 2.2 AA, hell und dunkel, am Rechner und am Handy",
+          "Hauptseiten nach WCAG 2.2 AA, hell, Rechner",
+          "Hauptseiten nach WCAG 2.2 AA, hell, Handy",
+          "Prüfbericht: sagt, was nicht stimmt, zeigt Text als Text und ist selbst barrierefrei"
+        ],
+        "bilder": [
+          "Katalog am Rechner",
+          "Bauteil am Handy",
+          "Vergleich am Rechner",
+          "Arbeitsbereich",
+          "Formular am Handy",
+          "Vorschlag am Rechner"
+        ],
+        "last": []
+      },
+      "seconds": 109
+    },
+    {
+      "id": "beschriftung",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [],
+        "schnittstelle": [],
+        "barrierefrei": [
+          "Hauptseiten nach WCAG 2.2 AA, hell, Rechner",
+          "Hauptseiten nach WCAG 2.2 AA, hell, Handy",
+          "Hauptseiten nach WCAG 2.2 AA, dunkel, Rechner",
+          "Hauptseiten nach WCAG 2.2 AA, dunkel, Handy"
+        ],
+        "bilder": [],
+        "last": []
+      },
+      "seconds": 102
+    },
+    {
+      "id": "verschoben",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [
+          "Katalog am Rechner",
+          "Gefiltert, mit Auswahl"
+        ],
+        "last": []
+      },
+      "seconds": 93
+    },
+    {
+      "id": "langsame-abfrage",
+      "found": {
+        "regeln": [],
+        "datenbank": [],
+        "ablauf": [],
+        "schnittstelle": [],
+        "barrierefrei": [],
+        "bilder": [],
+        "last": [
+          "Katalog: zehn gleichzeitig, ohne Fehler und nicht langsamer als vorher",
+          "Suche mit Filtern: zehn gleichzeitig, ohne Fehler und nicht langsamer als vorher"
+        ]
+      },
+      "seconds": 86
+    }
+  ]
+}

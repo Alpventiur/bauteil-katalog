@@ -1,0 +1,1 @@
+CREATE POLICY "member_join" ON "katalog"."member" AS PERMISSIVE FOR INSERT TO "katalog_owner" WITH CHECK (role = 'gast' and workgroup_id is null);

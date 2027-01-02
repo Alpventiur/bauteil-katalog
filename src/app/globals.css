@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+
+/*
+ * Farbe gehört hier dem Licht: Bunt ist nur, was eine Wellenlänge zeigt. Alles andere bleibt in Glas- und Petroltönen.
+ * light-dark() nimmt je nach color-scheme den ersten oder zweiten Wert. Die Bühne mit dem Spektrum ist immer dunkel.
+ */
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#e8eef0, #0c1417);
+  --surface: light-dark(#fafcfc, #131e23);
+  --raised: light-dark(#ffffff, #1a272d);
+  --ink: light-dark(#0f2129, #e6eef0);
+  --ink-soft: light-dark(#435861, #a3b5bc);
+  --line: light-dark(#cad5d9, #2a3a42);
+  --line-strong: light-dark(#74878f, #6d828b);
+  --accent: light-dark(#0b5563, #86d2dc);
+  --accent-ink: light-dark(#ffffff, #06242b);
+  --accent-soft: light-dark(#d7e8eb, #18363d);
+
+  --draft: light-dark(#435861, #a3b5bc);
+  --draft-soft: light-dark(#e0e7ea, #223037);
+  --pending: light-dark(#734600, #f0c777);
+  --pending-soft: light-dark(#fae7c3, #3b2b0e);
+  --released: light-dark(#17573a, #93dbb3);
+  --released-soft: light-dark(#d5ecdf, #14331f);
+  --danger: light-dark(#a3261d, #ffa79c);
+  --danger-soft: light-dark(#fbe1de, #43191a);
+
+  /* Ultraviolett und Infrarot sieht das Auge nicht, deshalb sind sie grau. */
+  --unseen: light-dark(#8b9ca4, #7d929b);
+  --spectrum: linear-gradient(
+    90deg,
+    var(--unseen) 26.5%,
+    light-dark(#6a2fc4, #9a63ff) 30.6%,
+    light-dark(#2549e0, #4f7dff) 35.2%,
+    light-dark(#0e93b8, #35cdf0) 38.9%,
+    light-dark(#17954a, #3ddc7c) 41.5%,
+    light-dark(#c39b00, #f6dc3f) 45.9%,
+    light-dark(#df6a00, #ff9a3c) 47.7%,
+    light-dark(#d02323, #ff5650) 50.9%,
+    light-dark(#8e1717, #c93a3a) 54.4%,
+    var(--unseen) 58.5%
+  );
+}
+[data-theme='hell'] {
+  color-scheme: light;
+}
+[data-theme='dunkel'],
+.stage {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-draft: var(--draft);
+  --color-draft-soft: var(--draft-soft);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+  --color-released: var(--released);
+  --color-released-soft: var(--released-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.4375rem;
+  --text-xl--line-height: 1.25;
+  --text-3xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --text-3xl--line-height: 1.08;
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    /* Platz für die Kopfzeile, damit ein angesprungenes Element nicht darunter verschwindet */
+    scroll-padding-block: 5rem 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  h1 {
+    font-stretch: 112%;
+    font-weight: 640;
+    letter-spacing: -0.018em;
+  }
+  h2,
+  h3 {
+    font-stretch: 104%;
+    font-weight: 620;
+    letter-spacing: -0.006em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  button,
+  summary,
+  select,
+  [type='checkbox'],
+  [type='range'] {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility condensed {
+  font-stretch: 88%;
+}
+
+@layer components {
+  /* Jeder Balken trägt das ganze Spektrum und zeigt davon nur seinen Ausschnitt. So stimmen Farbe und Lage immer überein. */
+  .band {
+    position: absolute;
+    inset: 0;
+    background: var(--spectrum);
+    clip-path: inset(0 calc(100% - var(--bis)) 0 var(--von) round 2px);
+  }
+
+  .checkbox {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: var(--raised);
+  }
+  .checkbox:hover {
+    border-color: var(--ink);
+  }
+  .checkbox:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .checkbox:checked::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-ink);
+    clip-path: polygon(20% 48%, 30% 38%, 44% 53%, 71% 24%, 81% 34%, 44% 73%);
+  }
+  /* In Farbschemata mit erzwungenem Kontrast gilt wieder das Häkchen des Systems. */
+  @media (forced-colors: active) {
+    .checkbox {
+      appearance: auto;
+    }
+  }
+
+  .wave-range {
+    position: absolute;
+    inset-inline: -12px;
+    top: 0;
+    width: calc(100% + 24px);
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    background: none;
+    pointer-events: none;
+  }
+  .wave-range::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    width: 24px;
+    height: 28px;
+    border: 0;
+    border-radius: 7px;
+    background: linear-gradient(90deg, transparent 10px, var(--accent-ink) 10px 14px, transparent 14px) center / 100% 12px no-repeat var(--accent);
+    cursor: ew-resize;
+  }
+  .wave-range::-moz-range-thumb {
+    pointer-events: auto;
+    width: 24px;
+    height: 28px;
+    border: 0;
+    border-radius: 7px;
+    background: linear-gradient(90deg, transparent 10px, var(--accent-ink) 10px 14px, transparent 14px) center / 100% 12px no-repeat var(--accent);
+    cursor: ew-resize;
+  }
+  .wave-range:focus-visible {
+    outline: none;
+  }
+  .wave-range:focus-visible::-webkit-slider-thumb {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .wave-range:focus-visible::-moz-range-thumb {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

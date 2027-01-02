@@ -1,0 +1,8 @@
+namespace: katalog-staging
+resources:
+  - ../basis
+images:
+  - name: bauteil-katalog
+    newTag: ci
+  - name: bauteil-katalog-einrichtung
+    newTag: ci

@@ -1,0 +1,8 @@
+.git
+.local
+.next
+.env*
+node_modules
+nachweis
+playwright-report
+test-results

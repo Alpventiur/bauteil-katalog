@@ -1,0 +1,32 @@
+name: Selbstbeweis
+
+# Baut absichtliche Fehler in eine Kopie ein und hält fest, welche Prüfung sie bemerkt. Dauert länger, läuft deshalb nur von Hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  beweisen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: nur-fuer-die-ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_ADMIN_URL: postgres://postgres:nur-fuer-die-ci@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run pruefstand
+      - run: npm run pruefstand:beweis -- --neu

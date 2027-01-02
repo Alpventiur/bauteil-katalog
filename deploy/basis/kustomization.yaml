@@ -1,0 +1,6 @@
+resources:
+  - anwendung.yaml
+  - einrichtung.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/name: bauteil-katalog

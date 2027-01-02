@@ -1,0 +1,12 @@
+namespace: katalog-produktion
+resources:
+  - ../basis
+images:
+  - name: bauteil-katalog
+    newTag: ci
+  - name: bauteil-katalog-einrichtung
+    newTag: ci
+# Zwei Kopien, damit ein Ausfall oder ein neuer Stand niemanden trifft. Die Bremse bei der Anmeldung zählt dann je Kopie (README, „Grenzen“).
+replicas:
+  - name: katalog
+    count: 2

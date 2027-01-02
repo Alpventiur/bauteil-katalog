@@ -1,0 +1,26 @@
+# Legt Rollen und Datenbank an und spielt fehlende Migrationen ein. Nur dieser Schritt kennt den Zugang mit vollen Rechten.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: katalog-einrichtung
+spec:
+  backoffLimit: 5
+  # Räumt sich selbst weg, damit der nächste Stand denselben Namen benutzen kann.
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels: { teil: einrichtung }
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: einrichtung
+          image: bauteil-katalog-einrichtung
+          envFrom: [{ secretRef: { name: katalog-einrichtung } }]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }

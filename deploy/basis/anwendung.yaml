@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: katalog
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { teil: anwendung }
+  strategy:
+    # Beim Ausrollen geht der alte Stand erst, wenn der neue Anfragen annimmt.
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { teil: anwendung }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: katalog
+          image: bauteil-katalog
+          ports: [{ name: http, containerPort: 3210 }]
+          envFrom: [{ secretRef: { name: katalog-app } }]
+          readinessProbe:
+            httpGet: { path: /api/bereit, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            # Absichtlich ohne Datenbank: Fällt sie aus, hilft ein Neustart der Anwendung nicht.
+            tcpSocket: { port: http }
+            initialDelaySeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: katalog
+spec:
+  selector: { teil: anwendung }
+  ports: [{ name: http, port: 80, targetPort: http }]

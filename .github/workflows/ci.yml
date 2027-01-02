@@ -1,0 +1,58 @@
+name: Prüfungen
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: nur-fuer-die-ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_ADMIN_URL: postgres://postgres:nur-fuer-die-ci@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Der vorige Stand ist die Vorlage für Bildvergleich und Tempo.
+          fetch-depth: 2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      # Enthält alles aus „npm test“, dazu Bildvergleich und Last. Das Ergebnis je Prüfung steht hier im Protokoll.
+      - run: npm run pruefstand -- --vorlage=HEAD~1
+
+  # Baut die Abbilder und rollt beide Umgebungen in einem Wegwerf-Cluster aus.
+  ausrollen:
+    needs: pruefen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        umgebung: [staging, produktion]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: docker build --target einrichtung --tag bauteil-katalog-einrichtung:ci .
+      - run: docker build --tag bauteil-katalog:ci .
+      - run: kind create cluster --name katalog
+      - run: kind load docker-image bauteil-katalog:ci bauteil-katalog-einrichtung:ci --name katalog
+      - run: bash deploy/test/ausrollen.sh ${{ matrix.umgebung }}
